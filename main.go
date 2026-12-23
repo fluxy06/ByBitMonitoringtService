@@ -14,9 +14,7 @@ import (
 
 func main() {
 	// Загрузка .env
-	if err := godotenv.Load("case.env"); err != nil {
-		log.Fatal("Ошибка загрузки .env:", err)
-	}
+	_ = godotenv.Load("case.env")
 
 	// Получение токена
 	token := os.Getenv("TELEGRAM_BOT_TOKEN")
@@ -26,6 +24,9 @@ func main() {
 
 	// Подключение к базе данных
 	dsn := os.Getenv("DB_DSN")
+	if dsn == "" {
+		log.Fatal("DB_DSN must be set")
+	}
 	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
 	if err != nil {
 		log.Fatal("Ошибка подключения к БД:", err)

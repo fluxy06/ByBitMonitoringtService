@@ -22,7 +22,7 @@
 - Telegram Bot API(`github.com/go-telegram-bot-api/telegram-bot-api/v5`)
 - Bybit WebSocket + REST API
 - PostgreSQL (через GORM) \ Также для сохранения информации в БД, был использован DBeaver, в файле case.env указаны данные для локального подключения к БД.
-- Вот так выглядит: DB_DSN=host=localhost user=postgres password=REDACTED_PASSWORD dbname=postgres port=5432 sslmode=disable
+- Вот так выглядит: DB_DSN=host=localhost user=postgres password=<DB_PASSWORD> dbname=postgres port=5432 sslmode=disable
 - Goroutines, Context, WebSockets
 
 После копирования проекта, требуется выполнить несколько шагов для его корректной работы, а именно: 
@@ -32,3 +32,7 @@
 
 🧠 Автор
 Telegram: @f_r_i_s_t_1
+
+## Local security configuration
+
+Copy `case.env.example` to an untracked `case.env` file and supply `TELEGRAM_BOT_TOKEN`, `DB_DSN` and any required `LINK`, or export them through your process environment. Never commit the populated file. Revoke any previously exposed Telegram bot token before using a replacement.
